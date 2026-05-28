@@ -10,6 +10,13 @@ export async function findAll(req: Request, res: Response): Promise<void> {
 
 export async function findOne(req: Request, res: Response): Promise<void> {
   const id = Number(req.params.id);
+
+  // Valida se o ID é um número válido
+  if (isNaN(id)) {
+    res.status(404).json({ message: "Product not found" });
+    return;
+  }
+
   const product = await service.findOne(id);
 
   if (!product) {
@@ -28,6 +35,12 @@ export async function create(req: Request, res: Response): Promise<void> {
 export async function update(req: Request, res: Response): Promise<void> {
   const id = Number(req.params.id);
 
+  // Valida se o ID é um número válido
+  if (isNaN(id)) {
+    res.status(404).json({ message: "Product not found" });
+    return;
+  }
+
   const existing = await service.findOne(id);
   if (!existing) {
     res.status(404).json({ message: "Product not found" });
@@ -40,6 +53,12 @@ export async function update(req: Request, res: Response): Promise<void> {
 
 export async function remove(req: Request, res: Response): Promise<void> {
   const id = Number(req.params.id);
+
+  // Valida se o ID é um número válido
+  if (isNaN(id)) {
+    res.status(404).json({ message: "Product not found" });
+    return;
+  }
 
   const existing = await service.findOne(id);
   if (!existing) {

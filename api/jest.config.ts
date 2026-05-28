@@ -9,6 +9,7 @@ const config: Config = {
   preset: 'ts-jest',
   moduleFileExtensions: ["js","ts"],
   clearMocks: true,
+  setupFilesAfterEnv: ['<rootDir>/jest.setup.js'],
   collectCoverage: true,
   coverageDirectory: "coverage",
   coverageProvider: "v8",
@@ -31,6 +32,12 @@ const config: Config = {
   rootDir: '.',
   testMatch: ["<rootDir>/test/**/*.test.ts", "<rootDir>/**/*.test.ts"],
   collectCoverageFrom: ["src/**/*.ts"],
+  coveragePathIgnorePatterns: [
+    "src/shared/database/prisma.ts",
+    "src/tests/setup.ts",
+    "src/shared/types",
+    "server.ts"
+  ],
   transform: {
     '^.+\\.(js|jsx)$': ['babel-jest', {
       presets: [

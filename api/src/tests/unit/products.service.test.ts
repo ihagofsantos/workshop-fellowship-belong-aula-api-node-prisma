@@ -1,13 +1,13 @@
 import { faker } from '@faker-js/faker'
 import { expect, describe, it, jest, beforeAll, beforeEach } from '@jest/globals'
-import { ProductsService } from '../../products.service'
-import { ProductType } from '../../../../shared/types/product.type'
-import prisma from '../../../../shared/database/prisma'
-import { CreateProductDto } from '../../dto/create-product.dto'
-import { UpdateProductDto } from '../../dto/update-product.dto'
+import { ProductsService } from '../../modules/products/products.service'
+import { ProductType } from '../../shared/types/product.type'
+import prisma from '../../shared/database/prisma'
+import { CreateProductDto } from '../../modules/products/dto/create-product.dto'
+import { UpdateProductDto } from '../../modules/products/dto/update-product.dto'
 
 // Stub
-jest.mock('../../../../shared/database/prisma', () => {
+jest.mock('../../shared/database/prisma', () => {
     return {
         product: {
             findMany: jest.fn(),
