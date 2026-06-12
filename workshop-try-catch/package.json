@@ -1,0 +1,15 @@
+{
+  "name": "workshop-try-catch",
+  "version": "1.0.0",
+  "description": "Workshop: Tratamento de erros com try...catch em Node.js",
+  "main": "index.js",
+  "scripts": {
+    "ex1": "node exemplos/01-json-parse.js",
+    "ex2": "node exemplos/02-validacao-cpf.js",
+    "ex3": "node exemplos/03-leitura-arquivo.js",
+    "ex4": "node exemplos/04-exclusao-arquivo.js",
+    "ex5": "node exemplos/05-async-await.js",
+    "ex6": "node exemplos/06-finally.js",
+    "ex7": "node exemplos/07-erro-customizado.js"
+  }
+}
